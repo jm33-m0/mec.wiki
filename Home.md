@@ -2,5 +2,6 @@ Welcome to the mec wiki!
 
 In this wiki you will learn to:
 
-- Install and use mec
-- Write your own exploits for mec
+- [Install mec](https://github.com/jm33-m0/mec/wiki/How-to-Install)
+- [How to use](https://github.com/jm33-m0/mec/wiki/How-to-Use)
+- [Write your own exploits for mec](https://github.com/jm33-m0/mec/wiki/Custom-Exploits)
