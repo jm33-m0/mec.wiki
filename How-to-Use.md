@@ -3,28 +3,29 @@
 ```
 mec > help
 
-Core Commands
-=============
 
-    Command                       Description
-    -------                       -----------
+Command                    Description
+-------                    -----------
 
-    clear (c)                     Clear screen
-    reset (x)                     Terminal reset
-    init (i)                      Return to init directory
-    help (?)                      Display this help info
-    quit (^C)                     Quit
-    attack (e)                    Start (guided)
-    exploits                      List all usable exploits
-    info                          Display current config
-    target <ip_list>              Change target list,
-    proxy                         Start ss-proxy on port 1099
-    baidu <keyword> <page count>  Search via m.baidu.com
-    google <dork>                 Fetch URLs from Google using custom dork
-    zoomeye (z)                   Crawler for ZoomEye
-    censys                        Crawler for Censys.io
-    masscan                       masscan port scanning
-    (others)                      Treated as shell command
+
+clear (c)                  Clear screen
+reset (x)                  Terminal reset
+init (i)                   Return to mec root directory
+help (?)                   Display this help info
+quit (^C)                  Quit
+attack (e)                 Start a mass-exploit job
+masscan                    Run masscan to collect target hosts, requires root
+info                       Current mec settings, and proxy status
+target                     Change target list
+init                       Return to mec root directory
+baidu                      Search via m.baidu.com
+proxy                      Start ss-proxy using ./data/ss.json config
+google                     Fetch URLs from Google using custom dork
+zoomeye                    Crawler for ZoomEye
+censys                     Crawler for Censys.io
+exploits                   List all usable exploits
+help                       Display this help info
+(others)                   Treated as shell commands
 ```
 
 # Mass Exploit
