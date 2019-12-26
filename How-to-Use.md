@@ -30,7 +30,7 @@ help                       Display this help info
 
 # Mass Exploit
 
-Follow the guide
+## Follow the guide
 
 ```
 mec > attack
@@ -55,6 +55,53 @@ witbe
 [?] What's the port of Welogic server?
 ...
 ```
+
+## Use shadowsocks proxy
+
+mec has a built-in `ss-proxy` that's compiled as a static-linking binary, see [https://github.com/shadowsocks/go-shadowsocks2](https://github.com/shadowsocks/go-shadowsocks2) for details
+
+To use `ss-proxy`, you need to find some shadowsocks server from the internet, or deploy your own.
+
+Edit `ss.json`:
+
+```json
+{
+    "server": "<server's ip address>",
+    "server_port": <server port>,
+    "local_address": "127.0.0.1",
+    "local_port": <port of local socks5 proxy>,
+    "password": "password",
+    "timeout": 300,
+    "method": "<cipher>",
+    "fast_open": false,
+    "workers": 1
+}
+```
+
+Now just type `proxy` command to start it:
+
+```
+mec > proxy
+
+mec > info
+
+session
+-------
+
+[*] Current directory: /home/u/.mec
+[*] Root directory: /home/u/.mec
+[*] Log file: /home/u/.mec/output/2019_12_26_02_27_48.log
+[*] Target: /home/u/.mec/data/ip_list.txt
+
+PROXY
+-----
+
+[*] Shadowsocks config: ss://aes-256-cfb:password@1.2.3.4:8080
+[*] Shadowsocks local port: 1099
+[*] Shadowsocks connectivity: DISCONNECTED
+```
+
+`info` command tests your shadowsocks connectivity, if okay, you will see `[*] Shadowsocks connectivity: DISCONNECTED`
 
 # The console
 
