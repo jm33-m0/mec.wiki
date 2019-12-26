@@ -67,9 +67,9 @@ Edit `ss.json`:
 ```json
 {
     "server": "<server's ip address>",
-    "server_port": <server port>,
+    "server_port": "<int: server port>",
     "local_address": "127.0.0.1",
-    "local_port": <port of local socks5 proxy>,
+    "local_port": "<int: port of local socks5 proxy>",
     "password": "password",
     "timeout": 300,
     "method": "<cipher>",
