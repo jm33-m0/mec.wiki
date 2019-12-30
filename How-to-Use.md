@@ -101,7 +101,7 @@ PROXY
 [*] Shadowsocks connectivity: DISCONNECTED
 ```
 
-`info` command tests your shadowsocks connectivity, if okay, you will see `[*] Shadowsocks connectivity: DISCONNECTED`
+`info` command tests your shadowsocks connectivity, if okay, you will see `[*] Shadowsocks connectivity: OK`
 
 # The console
 
