@@ -1,7 +1,7 @@
 # Dependencies
 
-- A Debian-based distro (Kali Rolling, Ubuntu 18.04+) is preferred
-- Python 3.6+
+- A Debian-based distro (make sure you are using the **latest** version) is preferred
+- Python **3.6+**, if your distro's default python3 version is under 3.6, you probably need to upgrade it or switch to another distro
 - proxychains4: `sudo apt install proxychains4`
 - Java is required when using Java deserialization exploits
 
