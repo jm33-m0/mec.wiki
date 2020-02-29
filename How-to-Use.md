@@ -1,7 +1,7 @@
 # Help
 
 ```
-mec > help
+mec > help                                         
 
 
 Command                    Description
@@ -33,26 +33,26 @@ help                       Display this help info
 ## Follow the guide
 
 ```
-mec > attack
-[?] Do you wish to use proxychains? [y/n] n
+mec > attack                                       
+[?] Do you wish to use proxychains? [y/n] n        
 
-[?] Do you wish to use
+[?] Do you wish to use            
 
-    [a] built-in exploits
-    [m] or launch your own manually?
+    [1] built-in exploits            
+    [2] or launch your own manually?            
 
-[=] Your choice: a
+[=] Your choice: 1                                 
 
-[?] Choose a module from:
+[?] Choose a module from: 
 
 ssh_bruteforcer
-weblogic
-s2_045
+weblogic_cve201710271
+webmin_cve_2019_15107
 witbe
-[?] Choose your exploit module: weblogic
+[?] Choose your exploit module: ssh_bruteforcer    
 
-[*] Welcome to Weblogic getshell exploit
-[?] What's the port of Welogic server?
+[*] Welcome to SSH bruteforcer
+[*] Password list file to use (put them under ./data): /home/jm33/.mec/data/passwords_top20.txt 
 ...
 ```
 
@@ -81,19 +81,19 @@ Edit `ss.json`:
 Now just type `proxy` command to start it:
 
 ```
-mec > proxy
+mec > proxy                                        
 
-mec > info
+mec > info                                         
 
 session
 -------
 
-[*] Current directory: /home/u/.mec
-[*] Root directory: /home/u/.mec
-[*] Log file: /home/u/.mec/output/2019_12_26_02_27_48.log
-[*] Target: /home/u/.mec/data/ip_list.txt
+[*] Current directory: /home/jm33/.mec
+[*] Root directory: /home/jm33/.mec
+[*] Log file: /home/jm33/.mec/output/2020_02_29_16_26_38.log
+[*] Target: /home/jm33/.mec/data/ip_list.txt
 
-PROXY
+proxy
 -----
 
 [*] Shadowsocks config: ss://aes-256-cfb:password@1.2.3.4:8080
@@ -105,6 +105,6 @@ PROXY
 
 # The console
 
-mec console uses `readline` for basic completion and command history features.
+mec console uses [python-prompt-toolkit](https://github.com/prompt-toolkit/python-prompt-toolkit) for auto-complete and command history features.
 
-Press `TAB` to complete your input, arrow keys to move around
+Auto-complete is done as you type. Also, besides using arrow keys, you can use mouse to move cursor.
