@@ -1,3 +1,11 @@
+# The console
+
+mec console uses [python-prompt-toolkit](https://github.com/prompt-toolkit/python-prompt-toolkit) for auto-complete and command history features.
+
+Auto-complete automatically pops up as you type, you can press `TAB` to trigger it as well.
+
+Besides using arrow keys, you can use mouse to move cursor.
+
 # Help
 
 ```
@@ -102,9 +110,3 @@ proxy
 ```
 
 `info` command tests your shadowsocks connectivity, if okay, you will see `[*] Shadowsocks connectivity: OK`
-
-# The console
-
-mec console uses [python-prompt-toolkit](https://github.com/prompt-toolkit/python-prompt-toolkit) for auto-complete and command history features.
-
-Auto-complete is done as you type. Also, besides using arrow keys, you can use mouse to move cursor.
