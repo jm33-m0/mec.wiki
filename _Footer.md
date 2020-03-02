@@ -1,3 +1,3 @@
-- If you have any issues, please report them to https://github.com/jm33-m0/massExpConsole/
+- If you have any issues, please report them to https://github.com/jm33-m0/mec/issues
 - Open a pull request when you have fixed any bugs or added any features
 - I would appreciate you adding your own adapted exploits to this repo
