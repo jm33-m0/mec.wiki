@@ -34,49 +34,46 @@ If your targets block Tor traffic, you can use mec's built-in proxy on top of ka
 
 Also note that if you are not sure what your exploit does, you better run it on an anonymous VPS (and connect to it anonymously), as it might reveal your identity by leaking traffic or even hacking you.
 
-# Use built-in proxy
+# Using proxy_pool
 
-mec has a built-in `ss-proxy` that's compiled as a static-linking binary, see [https://github.com/shadowsocks/go-shadowsocks2](https://github.com/shadowsocks/go-shadowsocks2) for details
+## Introduction
 
-To use `ss-proxy`, you need to find some shadowsocks server from the internet, or deploy your own.
-
-Edit `ss.json`:
-
-```json
-{
-    "server": "<server's ip address>",
-    "server_port": "<int: server port>",
-    "local_address": "127.0.0.1",
-    "local_port": "<int: port of local socks5 proxy>",
-    "password": "password",
-    "timeout": 300,
-    "method": "<cipher>",
-    "fast_open": false,
-    "workers": 1
-}
-```
-
-Now just type `proxy` command to start it:
+[proxy_pool](https://github.com/jhao104/proxy_pool) provides a pool server that automatically fetches and tests free proxies from several online sources. We can simply send a HTTP request to it and get a random proxy to use:
 
 ```
-mec > proxy                                        
-
-mec > info                                         
-
-session
--------
-
-[*] Current directory: /home/jm33/.mec
-[*] Root directory: /home/jm33/.mec
-[*] Log file: /home/jm33/.mec/output/2020_02_29_16_26_38.log
-[*] Target: /home/jm33/.mec/data/ip_list.txt
-
-proxy
------
-
-[*] Shadowsocks config: ss://aes-256-cfb:password@1.2.3.4:8080
-[*] Shadowsocks local port: 1099
-[*] Shadowsocks connectivity: DISCONNECTED
+$ curl -L http://proxy_pool:5010/get
+{"proxy": "1.2.3.4:80", "fail_count": 0, "region": "", "type": "", "source": "freeProxy09", "check_count": 1503, "last_status": 1, "last_time": "2020-04-24 14:29:09"}
 ```
 
-`info` command tests your shadowsocks connectivity, if okay, you will see `[*] Shadowsocks connectivity: OK`
+## Deploy proxy_pool
+
+```bash
+docker pull jhao104/proxy_pool
+
+# Redis is on remote server x.x.x.x
+docker run --env db_type=REDIS --env db_host=x.x.x.x --env db_port=6379 --env db_password=pwd_str -p 5010:5010 jhao104/proxy_pool
+
+# Redis is on localhost
+docker run --network host --env db_type=REDIS --env db_host=127.0.0.1 --env db_port=6379 --env db_password=pwd_str -p 5010:5010 jhao104/proxy_pool
+```
+
+## Use proxy_pool in mec
+
+mec has replaced shadowsocks proxy with proxy_pool.
+
+If you choose to use `proxychains4` with your exploit, your exploit will be invoked like:
+
+```bash
+proxychains4 -f /dev/shm/target_ip.conf ./exploit.py <args> -t target_ip
+```
+Each target gets their own random proxy
+
+Remember to `set proxy-pool http://proxy_pool_addr:5010/get` before you use it
+
+## Tor
+
+Type `info` to view Tor connectivity, Tor serves as the first hop of our proxy chain, bringing us a more secure hacking environment
+
+```
+mec > info                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      session                                                                                                                                                                                                                                         -------                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         [*] Auto-Update: False                                                                                                                                                                                                                          [*] Current directory: /home/jm33/.mec                                                                                                                                                                                                          [*] Root directory: /home/jm33/.mec                                                                                                                                                                                                             [*] Log file: /home/jm33/.mec/output/2020_04_24_14_56_57.log                                                                                                                                                                                    [*] Target: /home/jm33/.mec/data/ip_list.txt                                                                                                                                                                                                                                                                                                                                                                                                                                                    proxy                                                                                                                                                                                                                                           -----                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           [*] proxy_pool API: http://10.2.0.103:5010/get                                                                                                                                                                                                  [*] proxychain connectivity: DISCONNECTED                                                                                                                                                                                                       [*] pool connectivity: OK                                                                                                                                                                                                                       [*] tor connectivity: DISCONNECTED                                                                                                                                                                                                                                                
+```
