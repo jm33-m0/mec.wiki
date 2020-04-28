@@ -41,21 +41,13 @@ Also note that if you are not sure what your exploit does, you better run it on 
 [proxy_pool](https://github.com/jhao104/proxy_pool) provides a pool server that automatically fetches and tests free proxies from several online sources. We can simply send a HTTP request to it and get a random proxy to use:
 
 ```
-$ curl -L http://proxy_pool:5010/get
-{"proxy": "1.2.3.4:80", "fail_count": 0, "region": "", "type": "", "source": "freeProxy09", "check_count": 1503, "last_status": 1, "last_time": "2020-04-24 14:29:09"}
+$ curl -L http://proxy_pool:5010/get_socks
+{"proxy": "socks4://1.2.3.4:1080", "fail_count": 0, "region": "", "type": "", "source": "freeProxy09", "check_count": 1503, "last_status": 1, "last_time": "2020-04-24 14:29:09"}
 ```
 
 ## Deploy proxy_pool
 
-```bash
-docker pull jhao104/proxy_pool
-
-# Redis is on remote server x.x.x.x
-docker run --env db_type=REDIS --env db_host=x.x.x.x --env db_port=6379 --env db_password=pwd_str -p 5010:5010 jhao104/proxy_pool
-
-# Redis is on localhost
-docker run --network host --env db_type=REDIS --env db_host=127.0.0.1 --env db_port=6379 --env db_password=pwd_str -p 5010:5010 jhao104/proxy_pool
-```
+I have added socks proxy support in [my fork of proxy_pool](https://github.com/jm33-m0/proxy_pool)
 
 ## Use proxy_pool in mec
 
@@ -68,7 +60,7 @@ proxychains4 -f /dev/shm/target_ip.conf ./exploit.py <args> -t target_ip
 ```
 Each target gets their own random proxy
 
-Remember to `set proxy-pool http://proxy_pool_addr:5010/get` before you use it
+Remember to `set proxy-pool http://proxy_pool_addr:5010/get_socks` before you use it
 
 ## Tor
 
