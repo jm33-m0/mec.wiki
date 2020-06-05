@@ -64,4 +64,4 @@ Remember to `set proxy-pool http://proxy_pool_addr:5010/get_socks` before you us
 
 ## Tor
 
-Type `info` to view Tor connectivity, Tor serves as the first hop of our proxy chain, bringing us a more secure hacking environment
+Type `check` to view Tor connectivity, **Tor serves as the first hop of our proxy chain**, bringing us a more secure hacking environment
